@@ -15,7 +15,7 @@
   <div class="wrap topbar__in">
     <p class="topbar__item"><span class="dot"></span> Open today until 7:00 pm &middot; Same-day urgent care</p>
     <div class="topbar__links">
-      <a href="tel:+12085550142">(208) 555-0142</a>
+      <span class="topbar__sample">(208) 555-0142 <em class="sample-tag">sample</em></span>
       <span class="sep">|</span>
       <a href="#visit">1420 Willow Lane, Boise</a>
     </div>
@@ -40,15 +40,16 @@
       <a href="#pricing">Pricing</a>
       <a href="#visit">Visit us</a>
       <a href="#team">Our team</a>
-      <a href="#visit">New patients</a>
+      <a href="#request">Request a visit</a>
     </nav>
 
     <div class="hdr__cta">
-      <a class="phone" href="tel:+12085550142">
+      <span class="phone" title="Sample number for a fictional clinic: nobody answers it">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.5a12 12 0 0 0 5.4 5.4l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
         <span>(208) 555-0142</span>
-      </a>
-      <button class="btn btn--primary" data-open-chat>Book a visit</button>
+        <em class="sample-tag">sample</em>
+      </span>
+      <a class="btn btn--primary" href="#request">Book a visit</a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
@@ -64,16 +65,16 @@
       <h1>Modern medicine.<br><span class="serif-it">Gentle</span> hands.</h1>
       <p class="lead">Full-service care for dogs and cats, from first vaccines to complex surgery. Open seven days a week, with same-day appointments when something can't wait.</p>
       <div class="hero__actions">
-        <button class="btn btn--primary btn--lg" data-open-chat>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-          Chat with us
-        </button>
-        <a class="btn btn--ghost btn--lg" href="tel:+12085550142">Call the clinic</a>
+        <a class="btn btn--primary btn--lg" href="#request">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Request a visit
+        </a>
+        <a class="btn btn--ghost btn--lg" href="#visit">Hours &amp; location</a>
       </div>
       <ul class="hero__trust">
-        <li><strong>4.9</strong><span class="stars" aria-hidden="true">★★★★★</span><small>480 local reviews</small></li>
         <li><strong>7 days</strong><small>Open every day of the week</small></li>
-        <li><strong>24/7</strong><small>Receptionist concept, not live here</small></li>
+        <li><strong>Same day</strong><small>Urgent care until 6 pm</small></li>
+        <li><strong>Demo</strong><small>Fictional clinic, real request form</small></li>
       </ul>
     </div>
 
@@ -91,8 +92,8 @@
       <div class="floatcard floatcard--chat">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <div>
-          <strong>Bella &middot; AI receptionist concept</strong>
-          <span>Scripted demo &middot; nothing is sent</span>
+          <strong>Bella &middot; receptionist concept</strong>
+          <span>Not built in this demo</span>
         </div>
       </div>
     </div>
@@ -116,7 +117,7 @@
         <span class="k">Urgent care</span>
         <strong>Same-day until 6 pm</strong>
       </div>
-      <button class="btn btn--primary clinicbar__btn" data-open-chat>Book a visit</button>
+      <a class="btn btn--primary clinicbar__btn" href="#request">Book a visit</a>
     </div>
   </div>
 </section>
@@ -196,9 +197,9 @@
         <li><span>1</span><div><strong>Send what you have</strong><p>Vaccine records or a photo of them. No records? We will call your old clinic.</p></div></li>
         <li><span>2</span><div><strong>Meet your vet</strong><p>Full exam, weight, dental check, and time for every question you wrote down.</p></div></li>
         <li><span>3</span><div><strong>Approve before we treat</strong><p>You see the estimate before anything is done. Nothing gets added without a call.</p></div></li>
-        <li><span>4</span><div><strong>Follow-up by text</strong><p>A real person checks in 48 hours later, and Bella answers the small questions at 11 pm.</p></div></li>
+        <li><span>4</span><div><strong>Follow-up by text</strong><p>A real person checks in 48 hours later.</p></div></li>
       </ol>
-      <button class="btn btn--primary" data-open-chat>Start with a chat</button>
+      <a class="btn btn--primary" href="#request">Request a visit</a>
     </div>
   </div>
 </section>
@@ -207,29 +208,28 @@
 <section class="sec sec--dark" id="receptionist">
   <div class="wrap ai">
     <div class="ai__copy rv">
-      <p class="eyebrow eyebrow--light">Always on</p>
-      <h2>Meet Bella, the receptionist who never puts you on hold</h2>
-      <p>Most clinic calls happen while the front desk is helping someone in the room. Bella is the receptionist this concept is built around: hours, prices, directions, vaccine questions, and a visit request on the schedule. <strong>In this demo she is a script, not a live assistant.</strong></p>
+      <p class="eyebrow eyebrow--light">Concept, not built here</p>
+      <h2>What an always-on receptionist would look like</h2>
+      <p>Most clinic calls happen while the front desk is helping someone in the room. An always-on receptionist would cover the hours, prices and directions questions, and take a visit request at 11 pm. <strong>This demo does not include one.</strong> There is no chat on this site and nothing here answers you back. The one thing this page really does is send the visit request form.</p>
       <ul class="ticks">
-        <li>Answers the questions she is scripted for, in about a second</li>
-        <li>Takes a visit request and checks the owner's number</li>
-        <li>Hands anything urgent to a phone number, day or night</li>
-        <li>Sends nothing: no booking, no text, no email</li>
+        <li>Would answer the common questions in about a second</li>
+        <li>Would take a visit request and check the owner's number</li>
+        <li>Would hand anything urgent to a person, day or night</li>
+        <li>Not included in this demo, and not tested here</li>
       </ul>
-      <button class="btn btn--light" data-open-chat>Try Bella now</button>
+      <a class="btn btn--light" href="#request">Use the visit request form</a>
     </div>
     <div class="ai__demo rv">
       <div class="mini">
-        <div class="mini__head"><span class="mini__av">B</span><div><strong>Bella</strong><small>AI receptionist &middot; online</small></div></div>
+        <div class="mini__head"><span class="mini__av">B</span><div><strong>Bella</strong><small>Receptionist concept &middot; illustration</small></div></div>
         <div class="mini__body">
           <p class="mini__msg mini__msg--out">Hi! Do you have anything today? Milo has been scratching his ear all night.</p>
-          <p class="mini__msg mini__msg--in">We do — Dr. Ellison has 3:40 pm and 5:10 pm open today. Which works better for Milo?</p>
+          <p class="mini__msg mini__msg--in">We do. Dr. Ellison has 3:40 pm and 5:10 pm open today. Which works better for Milo?</p>
           <p class="mini__msg mini__msg--out">3:40 works</p>
-          <p class="mini__msg mini__msg--in">I've noted 3:40 with Dr. Ellison and your number. In a live clinic this is where the confirmation would go out.</p>
+          <p class="mini__msg mini__msg--in">Noted for 3:40 with Dr. Ellison. In a live clinic this is where the confirmation would go out.</p>
         </div>
-        <div class="mini__foot"><span>Type a message…</span><span class="mini__send">↑</span></div>
       </div>
-      <p class="ai__note">Example conversation, scripted for this demo. Nothing is booked and nothing is sent.</p>
+      <p class="ai__note">A mock-up of the conversation, not a working chat. Nothing on this page replies, books or sends except the request form.</p>
     </div>
   </div>
 </section>
@@ -258,7 +258,7 @@
       <aside class="price__note">
         <h3>Payment &amp; insurance</h3>
         <p>Card, cash and CareCredit accepted. We file insurance claims for Trupanion, Nationwide, Healthy Paws and Fetch directly, so you are not chasing paperwork.</p>
-        <button class="btn btn--ghost" data-open-chat>Ask Bella about a price</button>
+        <a class="btn btn--ghost" href="#request">Request a visit</a>
       </aside>
     </div>
   </div>
@@ -297,7 +297,7 @@
       <figure class="quote rv"><blockquote>“I messaged at 11 pm about my cat's eye and had a real answer in seconds, then an appointment at 8 am.”</blockquote><figcaption>Marcus D. &middot; cat owner</figcaption></figure>
       <figure class="quote rv"><blockquote>“The estimate was the estimate. No surprise line items at checkout, which is more than I can say for our old vet.”</blockquote><figcaption>Priya S. &middot; two dogs</figcaption></figure>
     </div>
-    <p class="micro">Sample reviews, shown for layout. This is a concept demo, not a live clinic.</p>
+    <p class="micro">Sample reviews, written for layout only. Cedar Creek is a fictional clinic and these are not real customers.</p>
   </div>
 </section>
 
@@ -318,9 +318,10 @@
       <h2>1420 Willow Lane, Boise</h2>
       <p>Two minutes off the Connector, with free parking at the door and a separate, quieter entrance for cats.</p>
       <div class="visit__btns">
-        <a class="btn btn--primary" href="tel:+12085550142">Call (208) 555-0142</a>
-        <button class="btn btn--ghost" data-open-chat>Ask Bella for directions</button>
+        <a class="btn btn--primary" href="#request">Request a visit</a>
+        <a class="btn btn--ghost" href="#services">See what we do</a>
       </div>
+      <p class="visit__phone">Phone <strong>(208) 555-0142</strong> <em class="sample-tag">sample number</em>. It is reserved for fiction and nobody answers it. Send the request form and we reply by email or phone.</p>
       <div class="mapcard" aria-hidden="true">
         <div class="mapcard__grid"></div>
         <span class="mapcard__pin">Cedar Creek</span>
@@ -347,14 +348,80 @@
   </div>
 </section>
 
+<!-- ================= REQUEST A VISIT ================= -->
+<section class="sec" id="request">
+  <div class="wrap request">
+    <div class="request__copy rv">
+      <p class="eyebrow">Request a visit</p>
+      <h2>Tell us who is coming in</h2>
+      <p>Send the details and we will come back to you with a time. If something cannot wait, say so in the notes and we will treat it as same-day.</p>
+      <ul class="request__list">
+        <li>First visits are 45 minutes, so there is time for every question.</li>
+        <li>Bring vaccine records, or the name of your last clinic.</li>
+        <li>You see the estimate before anything is treated.</li>
+      </ul>
+      <p class="request__note"><strong>This is a concept demo, so the form is real and the clinic is not.</strong> Your request is emailed to Adyn Studio, the studio that built this site, not to a clinic. Nothing is booked automatically, and the phone number on this page is a sample that nobody answers.</p>
+    </div>
+
+    <form class="reqform rv" id="requestForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="61b6e304-19a9-4d17-9ac2-bf11b82f773f" />
+      <input type="hidden" name="subject" value="Cedar Creek demo: visit request" />
+      <input type="hidden" name="from_name" value="Cedar Creek visit request form" />
+      <input type="checkbox" name="botcheck" class="reqform__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <div id="requestFields">
+        <div class="reqform__row">
+          <div class="field">
+            <label for="rf-name">Your name</label>
+            <input id="rf-name" name="name" type="text" required autocomplete="name" placeholder="Dana Whitfield" />
+          </div>
+          <div class="field">
+            <label for="rf-pet">Pet's name <span>(optional)</span></label>
+            <input id="rf-pet" name="pet" type="text" autocomplete="off" placeholder="Milo" />
+          </div>
+        </div>
+        <div class="reqform__row">
+          <div class="field">
+            <label for="rf-phone">Phone</label>
+            <input id="rf-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(208) 555-0134" />
+          </div>
+          <div class="field">
+            <label for="rf-email">Email</label>
+            <input id="rf-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="rf-need">What do you need?</label>
+          <textarea id="rf-need" name="need" rows="3" required placeholder="Annual check-up, or Milo has been limping since yesterday."></textarea>
+        </div>
+        <div class="field">
+          <label for="rf-day">Preferred day</label>
+          <input id="rf-day" name="preferred_day" type="date" required />
+          <p class="field__hint">We confirm the exact time by email or phone.</p>
+        </div>
+        <button class="btn btn--primary btn--lg reqform__submit" type="submit">Send request</button>
+        <p class="reqform__status" id="requestStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="reqdone" id="requestDone" hidden>
+        <span class="reqdone__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3 tabindex="-1">Request sent</h3>
+        <p>It reached Adyn Studio's inbox at <strong>adyn.studio@gmail.com</strong>. Because this is a concept demo, no clinic received it and nothing is booked.</p>
+        <dl id="requestDoneList"></dl>
+        <p class="reqdone__note">On a real clinic site this is where the clinic's own inbox, or its practice software, would pick the request up.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
 <!-- ================= EMERGENCY ================= -->
 <section class="emerg">
   <div class="wrap emerg__in">
     <div>
       <h2>If this is an emergency</h2>
-      <p>Breathing trouble, a swollen belly, bleeding that won't stop, a seizure, or suspected poisoning. Call us first — if we can't see you in time we will send you straight to the 24-hour hospital on Fairview.</p>
+      <p>Breathing trouble, a swollen belly, bleeding that won't stop, a seizure, or suspected poisoning. Call us first, and if we cannot see you in time we will send you straight to the 24-hour hospital on Fairview. In a real clinic this line is answered day and night; here the number is a sample that nobody picks up, so send the form and say it is urgent.</p>
     </div>
-    <a class="btn btn--emerg" href="tel:+12085550142">Call (208) 555-0142</a>
+    <a class="btn btn--emerg" href="#request">Request a visit</a>
   </div>
 </section>
 
@@ -368,7 +435,7 @@
         <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 33c-6.5 0-11-4.3-11-9.6 0-4.6 3.6-7.6 7.2-9.9 2.2-1.4 2.9-3.6 3.8-5.6.9 2 1.6 4.2 3.8 5.6C27.4 15.8 31 18.8 31 23.4 31 28.7 26.5 33 20 33Z" fill="currentColor"/><circle cx="9" cy="13" r="3.4" fill="currentColor"/><circle cx="15.5" cy="7.4" r="3.4" fill="currentColor"/><circle cx="24.5" cy="7.4" r="3.4" fill="currentColor"/><circle cx="31" cy="13" r="3.4" fill="currentColor"/></svg></span>
         <span class="brand__txt"><strong>Cedar Creek</strong><em>Animal Hospital</em></span>
       </a>
-      <p>1420 Willow Lane<br>Boise, Idaho 83702<br><a href="tel:+12085550142">(208) 555-0142</a></p>
+      <p>1420 Willow Lane<br>Boise, Idaho 83702<br>(208) 555-0142 <em class="sample-tag">sample</em></p>
     </div>
     <div class="foot__cols">
       <div><h4>Care</h4><a href="#services">Wellness</a><a href="#services">Dentistry</a><a href="#services">Surgery</a><a href="#services">Urgent care</a></div>
@@ -377,7 +444,7 @@
     </div>
   </div>
   <div class="wrap foot__legal">
-    <p>Cedar Creek Animal Hospital is a fictional clinic, built as a design concept by <strong>Adyn Studio</strong>. Staff, reviews and prices are illustrative. No real appointments are booked and no messages are sent.</p>
+    <p>Cedar Creek Animal Hospital is a fictional clinic, built as a design concept by <strong>Adyn Studio</strong>. Staff, reviews, prices, hours and availability are illustrative, and the phone number is a sample that nobody answers. The visit request form is real: it emails Adyn Studio, not a clinic, and no appointment is booked.</p>
     <p class="foot__copy">&copy; 2026 Adyn Studio concept demo</p>
   </div>
 </footer>
@@ -386,40 +453,6 @@
 <a class="badge" href="#receptionist" title="Concept demo built by Adyn Studio">
   <span class="badge__dot"></span> Concept demo &middot; Adyn Studio
 </a>
-
-<!-- ================= AI RECEPTIONIST WIDGET ================= -->
-<div class="chat" id="chat" data-open="false" aria-hidden="true">
-  <div class="chat__panel" role="dialog" aria-label="Chat with Bella, the AI receptionist" aria-modal="false">
-    <header class="chat__head">
-      <span class="chat__av">B</span>
-      <div class="chat__id">
-        <strong>Bella</strong>
-        <small><span class="chat__live"></span> AI receptionist &middot; concept demo</small>
-      </div>
-      <button class="chat__x" id="chatClose" aria-label="Close chat">
-        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-      </button>
-    </header>
-
-    <div class="chat__body" id="chatBody" aria-live="polite" aria-relevant="additions"></div>
-
-    <div class="chat__chips" id="chatChips"></div>
-
-    <form class="chat__form" id="chatForm" autocomplete="off">
-      <input id="chatInput" type="text" placeholder="Type your message…" aria-label="Message" />
-      <button type="submit" aria-label="Send">
-        <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 8 6 8-16-8Z" fill="currentColor"/></svg>
-      </button>
-    </form>
-    <p class="chat__foot">Demo mode &middot; scripted replies &middot; nothing is sent to a real clinic</p>
-  </div>
-</div>
-
-<button class="launcher" id="launcher" data-open-chat aria-label="Open chat with Bella">
-  <span class="launcher__pulse"></span>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
-  <span class="launcher__txt">Chat with us</span>
-</button>
 
 <script src="app.js"></script>
 </body>
