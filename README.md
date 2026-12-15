@@ -1,6 +1,6 @@
 # Cedar Creek Animal Hospital — concept demo
 
-A complete veterinary clinic website with a working AI receptionist widget, built by
+A complete veterinary clinic website with a scripted AI receptionist concept, built by
 **Adyn Studio** as the proof asset for pitching independent US clinics on a
 website + AI receptionist at $197/month.
 
