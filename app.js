@@ -250,7 +250,7 @@
 
   function askPetName() {
     state.pending = "petname";
-    botSay("Perfect, I've put you down for <strong>" + esc(state.lead.slot) + "</strong> with " + esc(state.lead.doc) +
+    botSay("Perfect, I've noted <strong>" + esc(state.lead.slot) + "</strong> with " + esc(state.lead.doc) +
       ". <strong>What's your pet's name?</strong>", [
       { label: "It's for a cat", send: "it's for my cat" },
       { label: "It's for a dog", send: "it's for my dog" }
@@ -259,7 +259,7 @@
 
   function askPhone() {
     state.pending = "phone";
-    botSay("Got it — " + esc(state.lead.petName) + ". <strong>What's the best mobile number</strong> for the confirmation text?", [
+    botSay("Got it — " + esc(state.lead.petName) + ". <strong>What's the best mobile number</strong> for the visit?", [
       { label: "Use the number on file", send: "the number on file" },
       { label: "Call me instead", send: "please call me" }
     ]);
@@ -287,7 +287,7 @@
     var html = '<div class="summary"><div class="summary__t">' +
       '<svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       'Visit requested</div><dl>' + rows + '</dl>' +
-      '<div class="summary__note">Bella has held this slot. The team texts a confirmation and a check-in link within 15 minutes.</div></div>';
+      '<div class="summary__note">Demo only: this slot is not held and no text has been sent. In a live clinic, this is where Bella would hold the slot and the team would text a confirmation.</div></div>';
 
     botSay(html + "<br>Anything else I can help with before you come in?", [
       { label: "What should I bring?", send: "what should i bring" },
@@ -496,13 +496,13 @@
       return;
     }
     if (has(RX.thanks, low)) {
-      botSay("Anytime. I'm here all night if something comes up — and the team reads every one of these in the morning.", [
+      botSay("Anytime. I'm here all night if something comes up. In a live clinic, the team would read this conversation in the morning.", [
         { label: "Book a visit", send: "book an appointment" }
       ]);
       return;
     }
     if (has(RX.greet, low)) {
-      botSay("Hi! I'm Bella, the virtual receptionist at " + CLINIC.name + ". I can help with hours, prices, services, or getting your pet on the schedule.", [
+      botSay("Hi! I'm Bella, the virtual receptionist at " + CLINIC.name + ". I can help with hours, prices, services, or starting a visit request.", [
         { label: "Book a visit", send: "book an appointment" },
         { label: "Prices", send: "how much does a visit cost" },
         { label: "Hours", send: "what are your hours" }
@@ -531,7 +531,7 @@
         addTyping();
         setTimeout(function () {
           removeTyping();
-          addMsg("bot", "Hi! I'm <strong>Bella</strong>, Cedar Creek's receptionist. I can answer questions any time and book a real slot. What's going on with your pet?");
+          addMsg("bot", "Hi! I'm <strong>Bella</strong>, Cedar Creek's receptionist. I can answer questions about hours, prices and services, and start a visit request. This is a demo, so nothing is booked or sent. What's going on with your pet?");
           setChips([
             { label: "Book a visit", send: "book an appointment" },
             { label: "Hours & location", send: "what are your hours" },
