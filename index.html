@@ -190,32 +190,35 @@
   </div>
 </section>
 
-<!-- ================= AI RECEPTIONIST ================= -->
+<!-- ================= AI RECEPTIONIST (LIVE) ================= -->
 <section class="sec sec--dark" id="receptionist">
   <div class="wrap ai">
     <div class="ai__copy rv">
-      <p class="eyebrow eyebrow--light">Concept, not built here</p>
-      <h2>What an always-on receptionist would look like</h2>
-      <p>Most clinic calls happen while the front desk is helping someone in the room. An always-on receptionist would cover the hours, prices and directions questions, and take a visit request at 11 pm. <strong>This demo does not include one.</strong> There is no chat on this site and nothing here answers you back. The one thing this page really does is send the visit request form.</p>
+      <p class="eyebrow eyebrow--light">Working on this page &middot; concept demo</p>
+      <h2>An always-on receptionist that actually answers</h2>
+      <p>Most clinic calls happen while the front desk is helping someone in the room. This one answers the hours, price and urgent-care questions in a few seconds, and hands a visitor to the request form when they want a visit. <strong>It is a working AI assistant on a fictional clinic</strong>, so treat what it says as a demo, never as advice about a sick animal.</p>
       <ul class="ticks">
-        <li>Would answer the common questions in about a second</li>
-        <li>Would take a visit request and check the owner's number</li>
-        <li>Would hand anything urgent to a person, day or night</li>
-        <li>Not included in this demo, and not tested here</li>
+        <li>Answers hours, services, prices and what to bring</li>
+        <li>Points to the request form, and never claims to have booked</li>
+        <li>Says "call a vet now" for anything urgent, and never diagnoses</li>
+        <li>Capped per visitor and per day, so a stranger cannot run up the bill</li>
       </ul>
-      <a class="btn btn--light" href="#request">Use the visit request form</a>
+      <button class="btn btn--light" type="button" data-chat-open>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        Ask Bella a question
+      </button>
     </div>
     <div class="ai__demo rv">
       <div class="mini">
-        <div class="mini__head"><span class="mini__av">B</span><div><strong>Bella</strong><small>Receptionist concept &middot; illustration</small></div></div>
+        <div class="mini__head"><span class="mini__av">B</span><div><strong>Bella</strong><small>AI assistant &middot; live in the corner of this page</small></div></div>
         <div class="mini__body">
-          <p class="mini__msg mini__msg--out">Hi! Do you have anything today? Milo has been scratching his ear all night.</p>
-          <p class="mini__msg mini__msg--in">We do. Dr. Ellison has 3:40 pm and 5:10 pm open today. Which works better for Milo?</p>
-          <p class="mini__msg mini__msg--out">3:40 works</p>
-          <p class="mini__msg mini__msg--in">Noted for 3:40 with Dr. Ellison. In a live clinic this is where the confirmation would go out.</p>
+          <p class="mini__msg mini__msg--out">Do you take urgent cases on a Sunday, and what does an urgent exam cost?</p>
+          <p class="mini__msg mini__msg--in">Yes. Urgent care runs same-day until 6 pm, and Sunday hours are 9 am to 3 pm. The urgent exam is $95, applied to treatment.</p>
+          <p class="mini__msg mini__msg--out">Can you book me in at 11?</p>
+          <p class="mini__msg mini__msg--in">I cannot book anything myself. Send the request form on this page and a person confirms the exact time.</p>
         </div>
       </div>
-      <p class="ai__note">A mock-up of the conversation, not a working chat. Nothing on this page replies, books or sends except the request form.</p>
+      <p class="ai__note">A sample of what the assistant answers. The live one opens from the button here or the "Ask Bella" button in the corner.</p>
     </div>
   </div>
 </section>
@@ -426,7 +429,7 @@
     <div class="foot__cols">
       <div><h4>Care</h4><a href="#services">Wellness</a><a href="#services">Dentistry</a><a href="#services">Surgery</a><a href="#services">Urgent care</a></div>
       <div><h4>Clinic</h4><a href="#team">Our team</a><a href="#pricing">Pricing</a><a href="#visit">Hours &amp; location</a><a href="#reviews">Reviews</a></div>
-      <div><h4>New patients</h4><a href="#first">Your first visit</a><a href="#visit">What to bring</a><a href="#receptionist">Ask Bella</a><a href="#pricing">Insurance</a></div>
+      <div><h4>New patients</h4><a href="#first">Your first visit</a><a href="#visit">What to bring</a><a href="#receptionist" data-chat-open>Ask Bella</a><a href="#pricing">Insurance</a></div>
     </div>
   </div>
   <div class="wrap foot__legal">
@@ -439,6 +442,32 @@
 <a class="badge" href="#receptionist" title="Concept demo built by Adyn Studio">
   <span class="badge__dot"></span> Concept demo &middot; Adyn Studio
 </a>
+
+
+<!-- ================= LIVE CHAT (Bella) ================= -->
+<div class="chat" id="chat">
+  <section class="chat__panel" id="chatPanel" role="dialog" aria-label="Ask Cedar Creek" hidden>
+    <header class="chat__head">
+      <span class="chat__av" aria-hidden="true">B</span>
+      <div class="chat__id"><strong>Bella</strong><small>AI assistant &middot; concept demo</small></div>
+      <button class="chat__close" id="chatClose" type="button" aria-label="Close chat">&times;</button>
+    </header>
+    <div class="chat__log" id="chatLog" role="log" aria-live="polite">
+      <p class="chat__msg chat__msg--in">Hi, I am Bella, the assistant on this demo site. Ask me about hours, services, prices or what to bring. I cannot book anything, and for a sick pet I will tell you to call a vet now.</p>
+    </div>
+    <form class="chat__form" id="chatForm">
+      <input id="chatInput" type="text" maxlength="300" placeholder="Ask about hours, prices, urgent care..." autocomplete="off" aria-label="Your message" />
+      <button type="submit" class="chat__send" aria-label="Send message">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+    <p class="chat__foot">Fictional clinic, real assistant. <a href="#request" id="chatRequest">Request a visit</a> and a person confirms.</p>
+  </section>
+  <button class="chat__fab" id="chatOpen" type="button" aria-expanded="false" aria-controls="chatPanel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span>Ask Bella</span>
+  </button>
+</div>
 
 <script src="app.js"></script>
 </body>

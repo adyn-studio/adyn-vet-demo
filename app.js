@@ -143,3 +143,130 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 })();
+
+/* ---------- Bella: the live assistant ----------
+   The page is static, so the model key cannot live here. This talks to a
+   small server-side proxy that holds the key; the browser only ever sees
+   that proxy's URL. See README.md. */
+(function () {
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbw7aiWplE7m9jpU2Z-2Uc0oKlFeKbecb2xsTJtbkJv4edDoLNmadQgiSmUakFr0EBZo4w/exec";
+
+  var root = document.getElementById("chat");
+  var panel = document.getElementById("chatPanel");
+  var openBtn = document.getElementById("chatOpen");
+  var closeBtn = document.getElementById("chatClose");
+  var log = document.getElementById("chatLog");
+  var form = document.getElementById("chatForm");
+  var input = document.getElementById("chatInput");
+  var sendBtn = form ? form.querySelector("button") : null;
+  if (!root || !panel || !form) return;
+
+  var history = [];
+  var busy = false;
+  var sid = (function () {
+    try {
+      var k = "cc_chat_sid", v = localStorage.getItem(k);
+      if (!v) {
+        v = "s" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        localStorage.setItem(k, v);
+      }
+      return v;
+    } catch (e) {
+      return "s" + Math.random().toString(36).slice(2, 10);
+    }
+  })();
+
+  function bubble(text, who, extra) {
+    var p = document.createElement("p");
+    p.className = "chat__msg chat__msg--" + who + (extra ? " " + extra : "");
+    p.textContent = text;
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+    return p;
+  }
+
+  function open() {
+    panel.hidden = false;
+    openBtn.setAttribute("aria-expanded", "true");
+    root.setAttribute("data-open", "true");
+    setTimeout(function () { input.focus(); }, 60);
+  }
+
+  function close() {
+    panel.hidden = true;
+    openBtn.setAttribute("aria-expanded", "false");
+    root.setAttribute("data-open", "false");
+    openBtn.focus();
+  }
+
+  openBtn.addEventListener("click", function () {
+    if (panel.hidden) open(); else close();
+  });
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) close();
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.hasAttribute && t.hasAttribute("data-chat-open")) {
+        e.preventDefault();
+        open();
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+
+  function fail() {
+    bubble("I could not reach the assistant just now. The request form below still works, or email adyn.studio@gmail.com.", "in", "chat__msg--err");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = input.value.trim().slice(0, 300);
+    if (!text || busy) return;
+    input.value = "";
+    bubble(text, "out");
+    var thinking = bubble("...", "in", "chat__msg--typing");
+    busy = true;
+    if (sendBtn) sendBtn.disabled = true;
+
+    var settled = false;
+    var timer = setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      thinking.remove();
+      busy = false;
+      if (sendBtn) sendBtn.disabled = false;
+      fail();
+    }, 30000);
+
+    fetch(ENDPOINT, {
+      method: "POST",
+      body: JSON.stringify({ message: text, history: history.slice(-8), sid: sid })
+    }).then(function (r) {
+      return r.json();
+    }).then(function (data) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      thinking.remove();
+      busy = false;
+      if (sendBtn) sendBtn.disabled = false;
+      var reply = (data && data.reply) ? String(data.reply) : "That one did not come back. Try again, or use the request form.";
+      var handoff = data && data.handoff;
+      bubble(reply, "in", handoff === "urgent" ? "chat__msg--urgent" : "");
+      history.push({ role: "user", text: text }, { role: "model", text: reply });
+      if (history.length > 16) history = history.slice(-16);
+    }).catch(function () {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      thinking.remove();
+      busy = false;
+      if (sendBtn) sendBtn.disabled = false;
+      fail();
+    });
+  });
+})();
