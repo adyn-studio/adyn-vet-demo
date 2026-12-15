@@ -537,6 +537,8 @@ html{scroll-behavior:smooth}
   color:rgba(255,255,255,.055);pointer-events:none;user-select:none;z-index:0;
 }
 .ai__demo .mini{position:relative;z-index:1}
+.ai__note{margin-top:16px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.66);text-align:center}
+
 
 /* section headings a touch larger */
 .sec__head h2{font-size:clamp(31px,3.5vw,47px)}
