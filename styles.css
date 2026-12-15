@@ -127,16 +127,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero__media{position:relative}
 .hero__fig{margin:0;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/4.4;background:var(--sand)}
 .hero__fig img{width:100%;height:100%;object-fit:cover}
-.floatcard{
-  position:absolute;left:-26px;bottom:34px;display:flex;align-items:center;gap:11px;
-  background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
-  padding:12px 16px;border-radius:14px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.7);
-}
-.floatcard strong{display:block;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
-.floatcard span{font-size:12.5px;color:var(--ink-3)}
-.floatcard__dot{width:8px;height:8px;border-radius:50%;background:#4ea877;box-shadow:0 0 0 4px rgba(78,168,119,.16);flex:none}
-.floatcard--chat{left:auto;right:-14px;bottom:auto;top:26px;padding:11px 15px;gap:9px}
-.floatcard--chat svg{width:17px;height:17px;color:var(--forest);flex:none}
 
 /* ---------- credential strip ---------- */
 .strip{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:rgba(240,235,225,.5)}
@@ -385,7 +375,6 @@ ul,ol{margin:0;padding:0;list-style:none}
   .mini{margin:0 auto}
   .foot__in{grid-template-columns:1fr;gap:36px}
   .quotes{grid-template-columns:1fr}
-  .floatcard--chat{display:none}
 }
 @media (max-width:760px){
   body{font-size:16px}
@@ -409,7 +398,6 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hero__trust{gap:18px;flex-wrap:wrap}
   .hero__trust strong{font-size:19px}
   .hero__fig{aspect-ratio:4/4.2}
-  .floatcard{left:0;right:auto;bottom:-16px;padding:10px 13px}
   .sec{padding:64px 0}
   .cards{grid-template-columns:1fr}
   .reqform{padding:22px}
