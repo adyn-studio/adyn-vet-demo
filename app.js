@@ -232,15 +232,22 @@
     busy = true;
     if (sendBtn) sendBtn.disabled = true;
 
+    /* After two seconds say what is happening, so nobody stares at dots. */
+    var slowTimer = setTimeout(function () {
+      thinking.textContent = "Still thinking, one moment...";
+      thinking.className = "chat__msg chat__msg--in chat__msg--typing";
+    }, 2000);
+
     var settled = false;
     var timer = setTimeout(function () {
       if (settled) return;
       settled = true;
+      clearTimeout(slowTimer);
       thinking.remove();
       busy = false;
       if (sendBtn) sendBtn.disabled = false;
       fail();
-    }, 30000);
+    }, 60000);
 
     fetch(ENDPOINT, {
       method: "POST",
@@ -251,6 +258,7 @@
       if (settled) return;
       settled = true;
       clearTimeout(timer);
+      clearTimeout(slowTimer);
       thinking.remove();
       busy = false;
       if (sendBtn) sendBtn.disabled = false;
@@ -263,6 +271,7 @@
       if (settled) return;
       settled = true;
       clearTimeout(timer);
+      clearTimeout(slowTimer);
       thinking.remove();
       busy = false;
       if (sendBtn) sendBtn.disabled = false;

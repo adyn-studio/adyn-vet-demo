@@ -39,10 +39,27 @@ Open `index.html` in a browser, or serve the folder with any static host.
 - **The phone number.** (208) 555-0142 is in the 555-01xx range reserved for fiction. It is
   labelled "sample" everywhere it appears and is not a working line. The site sends people to
   the request form instead.
-- **The AI receptionist.** The page describes the idea as a concept and says plainly that this
-  demo does not include one. There is no chat widget, no scripted bot and no button that
-  pretends to answer. If a real assistant is built later, it belongs behind a paid model API
-  key and a serverless function, not a script.
+- **The AI receptionist.** It is real and it is on the page: the "Ask Bella" button opens a
+  chat that answers questions about this fictional clinic from the facts in `index.html`
+  (hours, services, price ranges, what to bring, urgent care). It is a concept demo, and the
+  assistant says so if asked. It cannot book, and it says so: it points to the request form.
+  For anything urgent it says "call a vet now" and gives no advice.
+
+## How the assistant works
+
+GitHub Pages is static, so the model key cannot live in the page. The page posts to a small
+Google Apps Script web app deployed under **adyn.studio@gmail.com**, which holds the key in its
+Script Properties (never in this repo, never in the page) and calls Gemini. The browser only
+ever talks to that proxy URL.
+
+- `app.js` — the widget, and the only place the proxy URL appears.
+- Server-side: a tight system prompt built from the facts above, replies capped at one or two
+  sentences, 200 output tokens, 15 answers per browser per day and 250 per day in total, so a
+  stranger cannot run up the key. Nothing about a visitor is stored beyond a daily counter.
+- To change the clinic facts the assistant knows, edit the prompt in the Apps Script project,
+  not this repo. To point the widget at a different proxy, change `ENDPOINT` in `app.js`.
+- On a paying client's site this becomes their own proxy (or their practice software's API)
+  with their own key, and their own facts in the prompt.
 - **Photography.** The four images are AI-generated for this demo, not stock photos of a real
   clinic. A paying client's site should use the client's own photos.
 
