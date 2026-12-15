@@ -361,6 +361,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .reqform__hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 
 .reqdone{display:flex;flex-direction:column;gap:4px}
+.reqdone[hidden]{display:none}
 .reqdone__ico{width:44px;height:44px;border-radius:50%;background:rgba(27,70,54,.08);color:var(--forest);display:grid;place-items:center;margin-bottom:8px}
 .reqdone__ico svg{width:22px;height:22px}
 .reqdone h3{font-size:24px;outline:none}
